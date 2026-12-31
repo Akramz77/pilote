@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pilote — Récapitulatif & guide</title>
+<style>
+  :root {
+    --ivory: #F7F5F0;
+    --emerald: #0E6F5C;
+    --emerald-dark: #0A5344;
+    --brass: #B08D3C;
+    --ink: #1F2421;
+    --ink-soft: #5A615C;
+    --card: #FFFFFF;
+    --line: #E4E0D6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  body {
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    background: var(--ivory);
+  }
+  .page { page-break-after: always; padding: 6mm 2mm; }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- Cover ---------- */
+  .cover { text-align: left; padding-top: 30mm; }
+  .cover .brand {
+    display: inline-block;
+    font-size: 11pt; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--emerald);
+    border: 1.5px solid var(--emerald);
+    padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 18mm;
+  }
+  .cover h1 { font-size: 34pt; line-height: 1.12; letter-spacing: -1px; }
+  .cover h1 em { color: var(--emerald); font-style: normal; }
+  .cover .subtitle { margin-top: 8mm; font-size: 13.5pt; color: var(--ink-soft); max-width: 150mm; }
+  .cover .meta {
+    margin-top: 28mm; padding-top: 6mm; border-top: 2px solid var(--emerald);
+    font-size: 9.5pt; color: var(--ink-soft); display: flex; justify-content: space-between;
+  }
+  .cover .stats { margin-top: 16mm; display: flex; gap: 8mm; }
+  .cover .stat {
+    flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 5mm 6mm;
+  }
+  .cover .stat b { display: block; font-size: 17pt; color: var(--emerald); }
+  .cover .stat span { font-size: 8.5pt; color: var(--ink-soft); }
+
+  /* ---------- Headings ---------- */
+  h2 {
+    font-size: 17pt; letter-spacing: -0.4px; color: var(--ink);
+    margin-bottom: 4mm; padding-bottom: 2.5mm; border-bottom: 2.5px solid var(--emerald);
+  }
+  h2 .num { color: var(--emerald); margin-right: 3mm; }
+  h3 { font-size: 11.5pt; color: var(--emerald-dark); margin: 5mm 0 1.5mm; }
+  p { margin-bottom: 2.5mm; }
+  .lead { font-size: 11.5pt; color: var(--ink-soft); margin-bottom: 5mm; }
+
+  /* ---------- Components ---------- */
+  .cards { display: flex; flex-wrap: wrap; gap: 4mm; margin: 3mm 0; }
+  .card {
+    flex: 1 1 46%;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 4mm 5mm;
+  }
+  .card.full { flex-basis: 100%; }
+  .card h4 { font-size: 10.5pt; color: var(--ink); margin-bottom: 1.5mm; }
+  .card h4 .ico { color: var(--brass); margin-right: 2mm; }
+  .card p { font-size: 9pt; color: var(--ink-soft); margin: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0; background: var(--card); }
+  th, td { padding: 2.6mm 3.5mm; text-align: left; border-bottom: 1px solid var(--line); font-size: 9pt; vertical-align: top; }
+  th { background: var(--emerald); color: #fff; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.6px; }
+  td b { color: var(--emerald-dark); }
+
+  ul { margin: 2mm 0 3mm 5mm; }
+  li { margin-bottom: 1.6mm; }
+  li::marker { color: var(--emerald); }
+
+  .callout {
+    background: #EAF3F0; border-left: 4px solid var(--emerald);
+    border-radius: 0 8px 8px 0; padding: 3.5mm 5mm; margin: 3mm 0; font-size: 9.5pt;
+  }
+  .callout.warn { background: #F6EFE2; border-color: var(--brass); }
+
+  .badge {
+    display: inline-block; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; padding: 1mm 3mm; border-radius: 999px; margin-right: 1.5mm;
+  }
+  .badge.ok { background: #DCEDE8; color: var(--emerald-dark); }
+  .badge.todo { background: #F3E9D5; color: #8A6A1E; }
+
+  .timeline { margin: 3mm 0; }
+  .timeline .step {
+    display: flex; gap: 4mm; margin-bottom: 3.5mm;
+  }
+  .timeline .dot {
+    flex: 0 0 auto; width: 7mm; height: 7mm; border-radius: 50%;
+    background: var(--emerald); color: #fff; font-size: 9pt; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-top: 0.5mm;
+  }
+  .timeline .body b { display: block; font-size: 10pt; }
+  .timeline .body span { font-size: 9pt; color: var(--ink-soft); }
+
+  .footer-note { margin-top: 8mm; font-size: 8.5pt; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 : COUVERTURE ================= -->
+<div class="page cover">
+  <div class="brand">Pilote</div>
+  <h1>Facturez, pilotez, respirez.<br><em>Le bureau d'un indépendant,</em><br>dans sa poche.</h1>
+  <p class="subtitle">Récapitulatif complet du projet : ce que fait l'application, comment elle est construite, et tout ce qui a été réalisé jusqu'à aujourd'hui.</p>
+
+  <div class="stats">
+    <div class="stat"><b>5</b><span>onglets : Accueil, Chantiers, Documents, Stock, Plus</span></div>
+    <div class="stat"><b>3</b><span>générateurs de PDF (devis, facture, relevé)</span></div>
+    <div class="stat"><b>0</b><span>abonnement, publicité ou traçage</span></div>
+  </div>
+
+  <div class="meta">
+    <span>Application iOS · iPhone</span>
+    <span>Version 1.0 · TestFlight</span>
+    <span>28 novembre 2026</span>
+  </div>
+</div>
+
+<!-- ================= PAGE 2 : L'APPLICATION ================= -->
+<div class="page">
+  <h2><span class="num">01</span>L'application en bref</h2>
+  <p class="lead">Pilote s'adresse aux freelances, artisans et indépendants français qui veulent gérer leur activité sans y passer leurs soirées.</p>
+
+  <p>Un indépendant jongle en permanence entre trois casquettes : il <b>produit</b> (le chantier, la mission), il <b>facture</b> (devis, factures, relances), et il <b>pilote</b> (trésorerie, matériel, avance de la production). Les outils du marché couvrent un seul de ces pans, ou imposent un abonnement mensuel. Pilote réunit tout dans une seule application, en français, conforme aux usages de la facturation française, et installée sur l'iPhone — l'outil que l'indépendant a déjà en poche sur le chantier.</p>
+
+  <h3>Les trois promesses</h3>
+  <div class="cards">
+    <div class="card"><h4><span class="ico">◆</span>Facturer en deux minutes</h4><p>Devis puis facture générés depuis un modèle commun, numérotation légale automatique, PDF prêt à envoyer avec les mentions françaises.</p></div>
+    <div class="card"><h4><span class="ico">◆</span>Être payé à l'heure</h4><p>La trésorerie se met à jour au fil des encaissements, et les relances sont préparées pour vous — mais jamais envoyées sans votre accord.</p></div>
+    <div class="card"><h4><span class="ico">◆</span>Garder le chantier sous contrôle</h4><p>Avancement par lots, photos analysées par l'IA, matériel et commandes suivis depuis le même écran.</p></div>
+  </div>
+
+  <h3>Position assumée</h3>
+  <div class="callout">
+    Les identifiants sont stockés dans le <b>Trousseau iOS (Keychain)</b>, les données restent sur l'appareil, les relances ne partent <b>jamais</b> automatiquement, et il n'y a <b>ni publicité, ni traçage, ni abonnement</b>. L'IA ne voit vos données qu'après un consentement explicite, révocable à tout moment.
+  </div>
+
+  <div class="footer-note">Pilote — document de synthèse projet, généré le 28 novembre 2026.</div>
+</div>
+
+<!-- ================= PAGE 3 : LES MODULES ================= -->
+<div class="page">
+  <h2><span class="num">02</span>Les modules, un par un</h2>
+
+  <div class="cards">
+    <div class="card"><h4><span class="ico">▦</span>Accueil</h4><p>Tableau de bord : chiffre d'affaires encaissé et en attente, factures à échéance, accès rapides vers les chantiers et le stock.</p></div>
+    <div class="card"><h4><span class="ico">hammer</span>Chantiers</h4><p>Liste recherchable et filtrable par statut. Carte de détail avec suivi global, lots avec curseurs d'avancement (gros œuvre, finitions…), grille de photos analysables par l'IA, documents liés (devis, factures), informations du chantier.</p></div>
+    <div class="card"><h4><span class="ico">▦</span>Documents</h4><p>Devis, factures et relevés. Chaque document est converti en PDF conforme, numéroté selon la séquence légale (par année, sans trou), et peut être rattaché à un chantier.</p></div>
+    <div class="card"><h4><span class="ico">▦</span>Stock</h4><p>Articles avec état de santé (ok, bas, critique — les critiques remontent en tête), mouvements d'entrée/sortie, et demandes de matériel suivant un circuit en 4 étapes : magasinier → bureau → chef de chantier → conduite de travaux, avec validation ou refus à chaque maillon.</p></div>
+    <div class="card"><h4><span class="ico">▦</span>Trésorerie</h4><p>Vision des entrées et sorties, statut des factures (brouillon, envoyée, payée, en retard) piloté par des moteurs dédiés.</p></div>
+    <div class="card"><h4><span class="ico">▦</span>Relances</h4><p>Le moteur repère les factures échues et prépare le courrier de relance. Rien n'est envoyé automatiquement : vous relisez, vous décidez.</p></div>
+    <div class="card"><h4><span class="ico">▦</span>Assistant &amp; audit</h4><p>Un assistant qui répond sur l'activité (factures en retard, chantiers en avance), et un audit de conformité des documents émis.</p></div>
+    <div class="card"><h4><span class="ico">▦</span>Plus &amp; réglages</h4><p>Entreprise, clients, produits, réglages, « IA &amp; confidentialité », et bascule du mode démonstration.</p></div>
+  </div>
+
+  <h3>L'IA intégrée — et encadrée</h3>
+  <p>Deux fonctions utilisent l'intelligence artificielle, via le proxy sécurisé de Rork (aucune clé n'est jamais embarquée dans l'application) : l'<b>analyse de photo de chantier</b>, qui lit une photo et suggère un niveau de risque et des observations, et la <b>génération de lignes de devis</b> à partir d'une description. Les résultats sont toujours présentés comme indicatifs, jamais écrits directement dans vos documents : vous relisez et validez dans l'éditeur.</p>
+  <div class="callout warn">
+    <b>Consentement RGPD.</b> Avant la toute première transmission, une feuille de consentement explique ce qui part, où, et pourquoi. Le consentement est enregistré, révocable à tout moment dans Plus › « IA &amp; confidentialité », et aucune fonctionnalité hors IA n'en dépend.
+  </div>
+</div>
+
+<!-- ================= PAGE 4 : MODE D'EMPLOI ================= -->
+<div class="page">
+  <h2><span class="num">03</span>Mode d'emploi express</h2>
+
+  <h3>Premier lancement</h3>
+  <ul>
+    <li><b>Essayer la démo sans compte</b> — un bouton sur l'écran d'accueil ouvre une démonstration complète (clients, factures, chantier « Résidence Les Acacias » avec 5 lots, stock critique, demande de matériel en attente). Aucune inscription.</li>
+    <li><b>Quitter la démo</b> — touchez la bannière dorée « Mode démonstration · Quitter » en haut de l'app, puis choisissez de conserver ou de supprimer les données de démonstration. Vous pouvez aussi repasser de la démo au compte réel depuis Plus.</li>
+    <li><b>Créer votre compte</b> — « Commencer », quelques champs, et l'application vous demande votre entreprise pour préparer la facturation.</li>
+  </ul>
+
+  <h3>Le circuit d'une facture</h3>
+  <table>
+    <tr><th>Étape</th><th>Ce que vous faites</th><th>Ce que Pilote fait</th></tr>
+    <tr><td><b>1. Devis</b></td><td>Choisissez le client, ajoutez les lignes (ou laissez l'IA les suggérer)</td><td>Numérote, calcule TVA et totaux, génère le PDF</td></tr>
+    <tr><td><b>2. Acceptation</b></td><td>Marquez le devis accepté</td><td>Propose de créer la facture correspondante en un geste</td></tr>
+    <tr><td><b>3. Facture</b></td><td>Vérifiez et envoyez le PDF</td><td>Suit l'échéance et l'état (envoyée, payée, en retard)</td></tr>
+    <tr><td><b>4. Relance</b></td><td>Relisez le courrier préparé</td><td>Ne l'envoie que sur votre action explicite</td></tr>
+  </table>
+
+  <h3>Le circuit d'une photo de chantier</h3>
+  <p>Depuis la fiche d'un chantier : ajoutez une photo, légez-la, puis lancez l'analyse IA (après consentement). Elle propose une estimation de risque et des points d'attention affichés dans la fiche — à confronter au constat sur place, toujours.</p>
+
+  <div class="footer-note">Pilote — document de synthèse projet, généré le 28 novembre 2026.</div>
+</div>
+
+<!-- ================= PAGE 5 : CE QUI A ÉTÉ FAIT ================= -->
+<div class="page">
+  <h2><span class="num">04</span>Tout ce qui a été réalisé</h2>
+  <p><span class="badge ok">Terminé</span><span class="badge ok">Compilé sans erreur ni avertissement</span><span class="badge ok">Build TestFlight envoyé</span></p>
+
+  <div class="timeline">
+    <div class="step"><div class="dot">1</div><div class="body"><b>Socle de l'application</b><span>Modèles de données, comptes locaux sécurisés par Keychain, entreprise, clients, produits, moteur de numérotation légale, 3 générateurs de PDF, moteurs d'état des factures et de relances, onboarding et écrans vides guidants.</span></div></div>
+    <div class="step"><div class="dot">2</div><div class="body"><b>Trésorerie, assistant, audit, banque, correspondance, catégorisation</b><span>Services métier complets reliés au tableau de bord.</span></div></div>
+    <div class="step"><div class="dot">3</div><div class="body"><b>Module Chantiers</b><span>Liste, recherche, filtres, détail avec lots à curseurs, photos, documents liés ; rattachement des devis et factures à un chantier.</span></div></div>
+    <div class="step"><div class="dot">4</div><div class="body"><b>Module Stock</b><span>Articles avec santé (ok / bas / critique), mouvements, demandes de matériel avec workflow à 4 étapes et actions valider / refuser / livrée.</span></div></div>
+    <div class="step"><div class="dot">5</div><div class="body"><b>Intégration IA</b><span>Analyse de photo de chantier et génération de lignes de devis via le proxy Rork, avec modèles de repli en cascade.</span></div></div>
+    <div class="step"><div class="dot">6</div><div class="body"><b>Consentement RGPD</b><span>Feuille de consentement avant la première transmission, écran « IA &amp; confidentialité », retrait possible à tout instant.</span></div></div>
+    <div class="step"><div class="dot">7</div><div class="body"><b>Mode démonstration activable</b><span>Bouton « Essayer la démo sans compte » sur l'accueil, bannière cliquable pour quitter (conserver ou supprimer les données), société de démonstration totalement isolée de vos vraies données.</span></div></div>
+    <div class="step"><div class="dot">8</div><div class="body"><b>Publication</b><span>Site légal en ligne, métadonnées App Store en français, captures d'écran acceptées, build TestFlight 1.0 envoyé et invitation de test envoyée à akram.zehaf@icloud.com.</span></div></div>
+  </div>
+
+  <h3>Ce qui reste avant la mise en ligne App Store</h3>
+  <ul>
+    <li><span class="badge todo">À vous</span> Renseigner un e-mail de support réel dans les métadonnées.</li>
+    <li><span class="badge todo">À nous ensemble</span> Vérification finale des métadonnées, puis soumission pour review Apple.</li>
+  </ul>
+
+  <div class="footer-note">Pilote — document de synthèse projet, généré le 28 novembre 2026.</div>
+</div>
+
+</body>
+</html>
