@@ -1,0 +1,23 @@
+{
+  "$schema": "https://rork.com/schema/rork.json",
+  "apps": [
+    {
+      "name": "Pilote",
+      "path": "ios-pilote",
+      "framework": "swift"
+    },
+    {
+      "name": "Pilote Site",
+      "path": "web",
+      "framework": "web"
+    },
+    {
+      "name": "Pilote API",
+      "path": "web-pilote-api",
+      "framework": "web",
+      "settings": {
+        "kind": "server-only"
+      }
+    }
+  ]
+}
